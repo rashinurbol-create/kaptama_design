@@ -1,0 +1,1044 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172744">
+<title>13-ТОП • Қаптама дизайны</title>
+<style>
+:root{--ink:#172744;--muted:#455a6d;--paper:#f5f7fa;--line:#d8e2ea;--accent:#ffd285;--mint:#e4f3f2;--green:#176766}
+*{box-sizing:border-box}
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #2b795c;outline-offset:4px}
+.wrap{width:min(1160px,calc(100% - 64px));margin-inline:auto}
+header{background:var(--ink);color:white}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{font-weight:800;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.logo{display:grid;place-items:center;background:var(--accent);color:var(--ink);width:33px;height:33px;border-radius:8px;font-size:22px}
+nav{display:flex;align-items:center;gap:28px;font-size:.9rem}
+nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;padding-block:58px 49px}
+.eyebrow{font:700 .77rem/1.4 ui-monospace,monospace;letter-spacing:.12em;color:var(--green);text-transform:uppercase}
+.hero .eyebrow{display:inline-block;border:1px solid #cbd8c3;border-radius:50px;padding:6px 13px;background:#eef2e5}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(3rem,6.5vw,6.1rem);line-height:.99;letter-spacing:-.075em;margin:18px 0 22px}
+h1 span{display:block;color:var(--green)}
+.hero p{font-size:1.08rem;max-width:490px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 17px;border:1px solid transparent;border-radius:9px;font-weight:750;color:var(--ink);background:var(--accent)}
+.btn:hover{filter:brightness(.96)}
+.btn.alt{border-color:#bac7b8;background:transparent}
+.blueprint{position:relative;isolation:isolate;min-height:386px;overflow:hidden;border-radius:20px;border:1px solid #cbd9c3;background-color:#e8f0df;background-image:linear-gradient(#9fb39842 1px,transparent 1px),linear-gradient(90deg,#9fb39842 1px,transparent 1px);background-size:24px 24px}
+.caption{position:absolute;top:18px;left:20px;color:var(--green);font:700 .72rem ui-monospace,monospace;letter-spacing:.08em}
+
+
+.scene{position:absolute;inset:0;display:grid;place-items:center;perspective:880px;overflow:hidden}
+.shadow{position:absolute;width:250px;height:58px;border-radius:50%;background:#30423352;filter:blur(19px);transform:translate(22px,104px) rotate(-12deg)}
+.carton{position:relative;width:var(--a);height:var(--c);transform-style:preserve-3d;transform:rotateX(-23deg) rotateY(-34deg);transition:transform .35s}
+.face{display:grid;place-items:center;position:absolute;top:50%;left:50%;background:#dea468;border:1px solid #825b38;width:var(--a);height:var(--c);backface-visibility:hidden;color:#352b20;font-weight:800;overflow:hidden}
+.front{transform:translate(-50%,-50%) translateZ(calc(var(--b) / 2));background:linear-gradient(136deg,#e5b279,#c88b50)}
+.back{transform:translate(-50%,-50%) rotateY(180deg) translateZ(calc(var(--b) / 2))}
+.right,.left{width:var(--b);background:#ad7440}
+.right{transform:translate(-50%,-50%) rotateY(90deg) translateZ(calc(var(--a) / 2))}
+.left{transform:translate(-50%,-50%) rotateY(-90deg) translateZ(calc(var(--a) / 2))}
+.top,.bottom{height:var(--b);background:#efc791}
+.top{transform:translate(-50%,-50%) rotateX(90deg) translateZ(calc(var(--c) / 2));background:linear-gradient(90deg,#edc590 49%,#b88450 50%,#efcb9d 51%)}
+.bottom{transform:translate(-50%,-50%) rotateX(-90deg) translateZ(calc(var(--c) / 2))}
+.stamp{border:2px solid currentColor;padding:7px 13px;display:grid;text-align:center;line-height:1.3;font-size:1.35rem;letter-spacing:-.05em}
+.stamp small{font:700 .58rem ui-monospace,monospace;letter-spacing:.15em}
+.lesson{padding-block:46px;border-block:1px solid var(--line);background:#eef0e5}
+.section{padding-block:56px;scroll-margin-top:10px}
+h2{font-size:clamp(1.9rem,4vw,3rem);letter-spacing:-.052em;line-height:1.13;margin:7px 0 10px}
+h3{font-size:1.15rem;line-height:1.3}
+.sub{color:var(--muted);max-width:700px;margin-bottom:22px}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px}
+.card,.panel{background:#fffef9;border:1px solid var(--line);border-radius:15px;padding:23px}
+.card h3,.panel h3{margin-bottom:7px}
+.card p,.panel p,.panel li{color:var(--muted)}
+.formula{display:block;margin-top:8px;font:700 .9rem/1.55 ui-monospace,monospace;color:var(--green)}
+.workbench{display:grid;grid-template-columns:minmax(220px,.68fr) minmax(0,1.32fr);gap:18px}
+.control{display:grid;grid-template-columns:1fr auto;gap:5px 10px;margin:12px 0}
+.control label{font-weight:650}
+input[type=range]{grid-column:1/-1;accent-color:var(--green);width:100%;margin:0}
+.control output{font:700 .85rem ui-monospace,monospace;padding:5px 7px;background:var(--mint);border-radius:4px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:20px}
+.stats div{padding:10px;background:var(--mint);border-radius:7px}
+.stats small{display:block;color:var(--muted)}
+.stats output{font-weight:800}
+.switch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.switch button{border:1px solid #becbb8;background:#fffef9;color:var(--ink);border-radius:7px;padding:6px 12px;font-weight:700}
+.switch button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.model-panel{padding:12px}
+.model{position:relative;height:290px;border-radius:9px;background-color:#f1f5e9;background-image:radial-gradient(#b7c9ad 1px,transparent 1px);background-size:14px 14px;overflow:hidden}
+[hidden]{display:none!important}
+.legend{font-size:.8rem;padding:6px 5px 0}
+.task-layout{grid-template-columns:1.15fr .85fr}
+.feedback{margin-top:12px;padding:10px 12px;border-radius:7px;background:#fce6d8}
+.feedback.success{background:var(--mint)}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;color:var(--green)}
+ol,ul{padding-left:1.25rem;margin-bottom:0}
+li+li{margin-top:6px}
+footer{background:var(--ink);color:#edf2e8;padding-block:22px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:860px){.hero{gap:25px}.wrap{width:min(1160px,calc(100% - 36px))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.blueprint{min-height:340px}}
+@media(max-width:650px){.hero,.workbench{grid-template-columns:1fr}.hero{padding-block:32px}.blueprint{min-height:310px}.bar{align-items:flex-start;flex-direction:column;gap:0;padding:10px 0}.bar nav{gap:12px;flex-wrap:wrap}.section{padding-block:38px}.card,.panel{padding:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.carton{transition:none}}
+
+body{min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+.wrap{width:min(1280px,calc(100% - 64px))}
+.bar nav{gap:5px;flex-wrap:wrap}
+.bar nav a{padding:7px 12px;border-radius:8px;font-weight:700}
+.bar nav a[aria-current=page]{background:var(--accent);color:var(--ink)}
+.brand small{display:block;color:#cee0d5;font-weight:550;line-height:1}
+.page-intro{text-align:center;margin:0 auto 32px;max-width:810px}
+.page-intro .sub{margin:10px auto 0}
+.page-intro h1{font-size:clamp(2.25rem,5vw,4rem);letter-spacing:-.055em;line-height:1.08;margin:7px 0 12px}
+.page-intro h1:focus,.hero h1:focus{outline:none}
+.presets{justify-content:center;margin:0 0 20px}
+.workbench{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+.model{height:340px}
+.lab-note{margin-top:15px}
+.stack{display:grid;gap:18px}
+.panel-head{display:flex;justify-content:space-between;gap:14px;align-items:start;flex-wrap:wrap;margin-bottom:14px}
+.panel-head h2,.panel h2{font-size:clamp(1.45rem,3vw,2rem);margin:4px 0 0}
+.pill{display:inline-block;background:var(--mint);border-radius:6px;padding:5px 9px;color:var(--green);font-weight:750;font-size:.85rem}
+.brief{background:#f2eddd;border-left:4px solid var(--accent);border-radius:7px;padding:14px 16px;margin-bottom:15px}
+.brief strong{display:block}
+.palette{margin-top:9px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.slot{min-height:105px;background:#eef3e6;border:2px dashed #8ba68b;border-radius:10px;color:var(--ink);padding:10px;overflow-wrap:anywhere}
+.slot.filled{background:#f9d2a9;border:2px solid #a37652}
+.slot strong,.slot span{display:block}
+.slot span{font-size:.87rem;color:var(--muted)}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.levels button{text-align:left;color:var(--ink);background:#fffef9;border:1px solid var(--line);border-radius:12px;padding:13px}
+.levels button[aria-pressed=true]{border-color:var(--green);background:var(--mint);box-shadow:inset 0 0 0 1px var(--green)}
+.levels strong,.levels small{display:block}
+.question{background:#f8f6ee;border:1px solid var(--line);border-radius:10px;padding:15px;margin-top:12px}
+.question label{display:block;font-weight:750;margin-bottom:8px}
+.answer-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.answer-row input{max-width:155px;min-width:0;width:100%;padding:8px 10px;border:1px solid #a8b6a7;background:white;border-radius:7px;color:var(--ink)}
+.answer-row .btn,.panel .actions .btn{padding:7px 12px}
+.question details{margin-top:8px}
+.rubric{width:100%;border-collapse:collapse;text-align:left}
+.rubric th,.rubric td{padding:10px;vertical-align:top;border-bottom:1px solid var(--line)}
+.rubric thead{background:var(--mint)}
+.checklist label{display:flex;align-items:baseline;gap:8px;margin-top:9px;cursor:pointer}
+.checklist input{accent-color:var(--green)}
+.stage-status{min-height:1.6em;margin-top:10px}
+@media(max-width:860px){.wrap{width:calc(100% - 36px)}.bar{padding-block:10px;align-items:flex-start;flex-direction:column;gap:7px}}
+@media(max-width:650px){.workbench{grid-template-columns:1fr}.model{height:280px}.bar nav a{padding:4px 7px}.bar nav{gap:2px}.question{padding:10px}.slots{gap:5px}.slot{padding:5px;font-size:.82rem}.levels{gap:6px}.levels button{padding:7px}.rubric th,.rubric td{padding:5px}}
+
+body{background:radial-gradient(ellipse at 78% 0%,#edf5dd,transparent 45rem),var(--paper)}
+header{position:sticky;top:0;z-index:5;background:#15342c;border-bottom:1px solid #ffffff20}
+.bar{min-height:76px}
+.bar nav a{padding:8px 13px;border-radius:6px;color:#ebf3e9}
+.bar nav a:hover{background:#ffffff12;text-decoration:none}
+.bar nav a[aria-current=page]{background:var(--accent);color:var(--ink)}
+:focus-visible{outline:3px solid #4b987a;outline-offset:3px}
+.btn{min-height:44px;border-radius:8px;box-shadow:0 2px 0 #213b2429}
+.btn:hover{filter:none;background:#cbea62;box-shadow:0 3px 0 #213b2445}
+.btn.alt{box-shadow:none;background:#fffef9}
+.btn.alt:hover,.switch button:hover{background:#eaf3df}
+.switch button[aria-pressed=true]:hover{background:var(--green)}
+button:disabled{cursor:default;opacity:.7}
+.hero{padding-block:66px 54px}
+.hero h1{font-size:clamp(3.5rem,7.5vw,7.1rem)}
+.blueprint{background-color:#163e33;background-image:linear-gradient(#b0dfba21 1px,transparent 1px),linear-gradient(90deg,#b0dfba21 1px,transparent 1px);min-height:420px;border-color:#366456;box-shadow:0 25px 50px #17352a32}
+.blueprint .caption{color:#ddf2bf}
+.blueprint .shadow{background:#091a15;opacity:.75}
+.blueprint .carton{transform:rotateX(-23deg) rotateY(-34deg) scale(1.23)}
+.blueprint .front{background:linear-gradient(136deg,#e8f69d,#a7cb54)}
+.blueprint .right,.blueprint .left{background:#7d9d42}
+.blueprint .top{background:linear-gradient(90deg,#def484 49%,#92a64f 50%,#e2f69d 51%)}
+.blueprint .face{border-color:#6c8445;color:#20371f}
+.hero-caption{position:absolute;left:19px;bottom:16px;color:#e1f2d7;font-size:.8rem}
+.hero-progress{margin-top:24px;max-width:365px}
+.progress-row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-size:.87rem;font-weight:750}
+progress{width:100%;height:9px;display:block;margin-top:6px;accent-color:#438363;appearance:none;border:0;border-radius:10px;background:#dfe7d7;overflow:hidden}
+progress::-webkit-progress-bar{background:#dfe7d7}
+progress::-webkit-progress-value{background:#438363}
+progress::-moz-progress-bar{background:#438363}
+.lesson{background:#eef1e7}
+.card,.panel{border-radius:17px;box-shadow:0 6px 18px #17352a09}
+.lesson .card{border-top:3px solid #7ca68e}
+.page-intro .eyebrow{display:inline-block;background:#e7efdb;padding:4px 10px;border-radius:5px}
+.page-intro{margin-bottom:26px}
+.task-board{display:grid;grid-template-columns:minmax(205px,.44fr) minmax(0,1.56fr);gap:18px;align-items:start}
+.task-list{display:grid;gap:7px;margin-top:12px}
+.task-list button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.task-list button small{white-space:nowrap;color:var(--green)}
+.task-list button:hover,.task-list button[aria-pressed=true]{background:#e9f2e0;border-color:#76a688}
+.levels button{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px}
+.levels .level-letter{grid-row:span 2;display:grid;place-items:center;min-width:38px;height:38px;background:#e7eddf;color:var(--green);font-weight:850;border-radius:7px;font-size:1.15rem}
+.levels [aria-pressed=true] .level-letter{background:#1c604a;color:white}
+.case-top{display:flex;justify-content:space-between;align-items:start;gap:10px;flex-wrap:wrap}
+.case-top h2{margin-top:0}
+.case-row,.comparison-actions,.page-end{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:15px}
+.page-end{justify-content:flex-end}
+.question .feedback.success{color:#245b44}
+.question .feedback:not(.success){color:#814027}
+.status-label{font-weight:700}
+.compare-result{margin-top:10px;padding:10px 12px;background:#edf3e7;border-radius:8px}
+#quiz-options button:disabled[aria-pressed=true]{opacity:1;background:var(--green);color:white}
+.slot:not(:disabled):hover{border-color:var(--green);background:#deedcf}
+@media(max-width:860px){.hero{padding-block:35px}.blueprint{min-height:330px}.bar{gap:6px}.bar nav a{padding:6px 9px}}
+@media(max-width:650px){header{position:static}.hero h1{font-size:clamp(3.2rem,13vw,5rem)}.hero .blueprint{min-height:290px}.blueprint .carton{transform:rotateX(-23deg) rotateY(-34deg)}.task-board{grid-template-columns:1fr}.task-list{grid-template-columns:repeat(2,minmax(0,1fr))}.task-list button{display:grid;gap:0}.levels button{display:block;line-height:1.35}.levels .level-letter{min-width:0;width:30px;height:30px;margin-bottom:5px}.levels button small{display:none}.bar nav{column-gap:1px}.bar nav a{padding:5px 6px}}
+
+body{background:radial-gradient(ellipse at 76% 0%,#e7f3f4,transparent 45rem),var(--paper)}
+header,footer{background:#172744}
+.bar nav a{color:#eff6fc}
+.btn:hover{background:#ffc664}
+.btn.alt:hover,.switch button:hover{background:#edf6f6}
+.lesson{background:#edf3f7}
+.lesson .card{border-top-color:#548a9a}
+.page-intro .eyebrow{background:#dfeff0}
+.hero h1{font-size:clamp(3.15rem,6.8vw,6.4rem)}
+.hero h1 .group-number{font:800 .3em/1.2 system-ui,sans-serif;letter-spacing:.08em;color:#296071;margin-bottom:10px}
+.hero-result{border-left:3px solid #dc9b3d;background:#fff5e3;padding:8px 12px;margin-top:18px;border-radius:0 8px 8px 0}
+.blueprint{background-color:#1b3557;background-image:linear-gradient(#b7e2f024 1px,transparent 1px),linear-gradient(90deg,#b7e2f024 1px,transparent 1px);border-color:#466287;box-shadow:0 25px 50px #162b472b}
+.blueprint .caption,.hero-caption{color:#e4effb}
+.blueprint .carton{margin-left:44%;transform:rotateX(-23deg) rotateY(-34deg) scale(1.02)}
+.blueprint .front{background:linear-gradient(136deg,#ffdfa7,#e5a454)}
+.blueprint .right,.blueprint .left{background:#be7c3d}
+.blueprint .top{background:linear-gradient(90deg,#f7d4a0 49%,#bd8757 50%,#ffdfa7 51%)}
+.blueprint .face{border-color:#a7774f;color:#332619}
+.hero-net-stage{position:absolute;left:4%;top:20%;width:41%;height:60%;display:grid;place-items:center}
+.hero-net-stage svg{display:block;width:100%;height:auto}
+.hero-fold-arrow{position:absolute;left:47%;top:47%;color:#fbd392;font-size:clamp(1rem,2.5vw,2.3rem)}
+.hero-caption{right:15px}
+#lesson,[id^="case-title"]{scroll-margin-top:92px}
+.goal-panel{border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,34px);background:#fbfdff}
+.goal-panel .card{background:#f3f7fa;box-shadow:none;padding:17px}
+.goal-panel .sub{max-width:78ch;margin-bottom:0}
+.lesson-flow{margin-top:34px}
+.lesson-flow .sub{margin-bottom:12px}
+.lesson-steps{display:grid;gap:10px;list-style:none;padding:0;margin:0;counter-reset:lesson-step}
+.lesson-steps li{counter-increment:lesson-step;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px 16px;align-items:center;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fbfdff}
+.lesson-steps li::before{content:counter(lesson-step);display:grid;place-items:center;align-self:start;width:32px;height:32px;border-radius:8px;background:var(--mint);color:var(--green);font-weight:800}
+.lesson-steps p{color:var(--muted);margin-top:3px}
+.lesson-steps .btn{font-size:.9rem}
+@media(max-width:550px){.cards{grid-template-columns:1fr}.lesson-steps li{grid-template-columns:auto minmax(0,1fr)}.lesson-steps .btn{grid-column:2;justify-self:start}}
+.model{background-color:#edf5f7;background-image:radial-gradient(#9dbcc5 1px,transparent 1px)}
+.model svg{width:100%;height:100%;display:block}
+.model-face{stroke:#74563d;stroke-width:1.4;stroke-linejoin:round;fill:#ecc48c}
+.face-pair-0{fill:#dda66e}.face-pair-2{fill:#f6d9a6}
+.palette-pairs .face-pair-0{fill:#87c9c2}.palette-pairs .face-pair-1{fill:#a4bde8}.palette-pairs .face-pair-2{fill:#f5cb80}
+.model-fold{fill:none;stroke:#614d3e;stroke-width:1.5;stroke-dasharray:4 4}
+.flat-hinge-mask{stroke-width:3;stroke:#eec794}
+.model-label{fill:#26384b;font:700 12px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.folding-control{margin:9px 7px 4px}
+.stats output{font-size:1.14rem}
+.stats div small{font-size:.85rem}
+.score-head{align-items:center}
+.score-total{font-size:clamp(1.6rem,4vw,2.6rem);font-weight:850;color:#164f68;line-height:1}
+.score-total small{font-size:.9rem;color:var(--muted)}
+.rubric caption{text-align:left;color:var(--muted);margin:6px 0 12px}
+.rubric th:last-child,.rubric td:last-child{text-align:center}
+.rubric .checklist label{margin-top:0}
+.rubric .checklist label+label{margin-top:8px}
+.checklist input{width:1.1em;height:1.1em;flex:none}
+#solution li::marker{color:var(--green);font-weight:800}
+@media(max-width:860px){.blueprint .carton{transform:rotateX(-23deg) rotateY(-34deg) scale(.72)}}
+@media(max-width:650px){.hero h1{font-size:clamp(3rem,12.8vw,4.8rem)}.rubric{font-size:.87rem}.rubric th,.rubric td{overflow-wrap:anywhere}.hero-fold-arrow{left:45%}}
+@media(min-width:1400px){.wrap{width:min(1360px,calc(100% - 80px))}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="brand" href="#home"><span class="logo" aria-hidden="true">◈</span><span>13-топ<small>Қаптама дизайны</small></span></a>
+<nav aria-label="Бөлімдер">
+<a href="#home" aria-current="page">Басты бет</a><a href="#studio">Зертхана</a><a href="#games">Ойындар</a><a href="#tasks">Тапсырмалар</a><a href="#assessment">Бағалау</a>
+</nav></div></header>
+<main>
+<div id="home" data-page>
+<section class="wrap hero" aria-labelledby="title">
+<div>
+<span class="eyebrow">Геометрия · Топтық жоба</span>
+<h1 id="title"><span class="group-number">13-ТОП •</span> Қаптама <span>дизайны</span></h1>
+<p>Қораптың жазбасы, бет ауданы немесе көлемі бойынша өмірлік есеп әзірлеңіз.</p>
+<p class="hero-result"><strong>Нәтиже:</strong> оқу мақсаты + түсіндіру тәсілі + оқушы тапсырмасы + бағалау критерийі</p>
+<div class="actions"><a class="btn" href="#studio">Зертханаға өту <span aria-hidden="true">→</span></a><a class="btn alt" href="#lesson">Сабақ барысын көру</a></div>
+<div class="hero-progress"><div class="progress-row"><a href="#tasks">Есептердегі ілгерілеу →</a><span id="home-count"></span></div><progress id="home-progress" aria-label="Дұрыс шығарылған есептер"></progress></div>
+</div>
+<div class="blueprint" role="img" aria-label="Сызбадағы №13: жазбадан құрастырылған тікбұрышты қорап">
+<span class="caption">СЫЗБАДАҒЫ №13</span>
+<div class="hero-net-stage" aria-hidden="true"><svg viewBox="-1 -1 42 24"><path d="M8 0H20V8H40V14H20V22H8V14H0V8H8Z" fill="#65b8bb" stroke="#d9f4f6" stroke-width=".35"/>
+<path d="M8 8V14M20 8V14M28 8V14M8 8H20M8 14H20" fill="none" stroke="#153e59" stroke-width=".35" stroke-dasharray="1 .7"/></svg></div><span class="hero-fold-arrow" aria-hidden="true">→</span>
+<div class="scene" aria-hidden="true"><div class="shadow"></div><div class="carton" style="--a:180px;--b:120px;--c:90px">
+<div class="face front"><span class="stamp">СЫЙЛЫҚ<small>13-ТОП</small></span></div><div class="face back"></div><div class="face left"></div><div class="face right"></div><div class="face top"></div><div class="face bottom"></div>
+</div></div>
+<span class="hero-caption">Жазба → тікбұрышты қорап · 12 × 8 × 6 см</span>
+</div>
+</section>
+<section class="lesson" aria-labelledby="goal-title"><div class="wrap">
+<div class="goal-panel">
+<h2 id="goal-title">Оқу мақсаты</h2>
+<p class="sub">Сабақ соңында оқушы қораптың жазбасын көлемді пішінмен сәйкестендіреді, картон шығыны мен сыйымдылықты есептейді және өлшемдерге сүйеніп қаптама таңдайды.</p>
+<div class="cards">
+<article class="card"><h3>Қораптың жазбасы</h3><p>Алты жақты және үш жұп қарама-қарсы бетті анықтап, жазбаның қалай бүктелетінін түсіндіреді.</p></article>
+<article class="card"><h3>Толық бет ауданы</h3><p>Үш жұп жақтың ауданын қосып, қорапқа қанша картон қажет екенін табады.</p><span class="formula">S = 2(ab + bh + ah)</span></article>
+<article class="card"><h3>Көлем және сыйымдылық</h3><p>Ұзындықты, енді және биіктікті көбейтіп, нәтижені текше сантиметрмен жазады.</p><span class="formula">V = a · b · h</span></article>
+<article class="card"><h3>Қаптаманы таңдау</h3><p>Бұйымға сай қорап ұсынады және таңдауын картон шығыны мен сыйымдылық арқылы негіздейді.</p></article>
+</div></div>
+<div class="lesson-flow" id="lesson">
+<h2 id="lesson-title" tabindex="-1">Сабақ барысы</h2>
+<p class="sub">Топта қорапты зерттеп, жәрмеңкеге арналған қаптама жобасын дайындаңдар.</p>
+<ol class="lesson-steps">
+<li><div><h3>Жазбаны зерттеу</h3><p>№13 үлгісін ашып, қарама-қарсы жақтарды белгілеңдер. Жазбаны бүктеп, бес бүктеу сызығының қай қырларға айналатынын бақылаңдар.</p></div><a class="btn alt" href="#studio">Зертханаға өту →</a></li>
+<li><div><h3>Қорапты құрастыру</h3><p>Ойында әр жақты өлшеміне сай орналастырыңдар. Викторинада аудан мен көлемді ажыратып көріңдер.</p></div><a class="btn alt" href="#games">Ойындарға өту →</a></li>
+<li><div><h3>Өмірлік есеп шығару</h3><p>A, B немесе C деңгейін таңдаңдар. Сыйлық қорабының картон шығыны мен сыйымдылығын есептеп, өз қаптамаларыңа өлшем ұсыныңдар.</p></div><a class="btn alt" href="#tasks">Тапсырмаларға өту →</a></li>
+<li><div><h3>Шешімді қорғау</h3><p>Жазбаны көрсетіп, есептеулерің мен таңдау себептерін түсіндіріңдер. Жұмысты 10 балдық рубрика бойынша тексеріңдер.</p></div><a class="btn alt" href="#assessment">Бағалауға өту →</a></li>
+</ol>
+</div></div></section>
+</div>
+<section class="wrap section" id="studio" data-page hidden>
+<div class="page-intro"><span class="eyebrow">Түсіндіру тәсілі</span><h1>Қораптың жазбасы, бет ауданы және көлемі</h1>
+<p class="sub">Қорап үлгісін таңда. Жазбаны 0%-дан 100%-ға дейін бүктеп, алты жақтың қалай бірігетінін бақыла.</p></div>
+<div class="switch presets" id="presets" aria-label="Қорап үлгілері">
+<button type="button" aria-pressed="true">Сыйлық қорабы</button><button type="button" aria-pressed="false">Биік қорап</button><button type="button" aria-pressed="false">Текше қорап</button>
+</div>
+<div class="workbench">
+<div class="panel model-panel">
+<div class="switch" aria-label="Қорап көрінісі"><button type="button" id="net-button" aria-pressed="true" aria-controls="net">Жазба (2D)</button><button type="button" id="box-button" aria-pressed="false" aria-controls="net">Қорап (3D)</button><button type="button" id="rotate" disabled>Бұру</button><button type="button" id="pair-colors" aria-pressed="false">Жұптарды бояу</button></div>
+<div class="model"><svg id="net" role="img" aria-label="Қораптың алты жақтан тұратын жазбасы"></svg></div>
+<div class="control folding-control"><label for="folding">Бүктелу дәрежесі</label><output id="folding-out" for="folding">0%</output><input id="folding" type="range" min="0" max="100" value="0"></div>
+<p class="legend" id="legend">Тұтас сызық — қию жиегі, үзік сызық — бүктеу орны.</p>
+</div>
+<div class="panel"><h3>Қорап өлшемдері</h3>
+<div class="control"><label for="length">Ұзындығы (a)</label><output id="length-out" for="length">12 см</output><input id="length" type="range" min="4" max="24" value="12"></div>
+<div class="control"><label for="width">Ені (b)</label><output id="width-out" for="width">8 см</output><input id="width" type="range" min="4" max="24" value="8"></div>
+<div class="control"><label for="height">Биіктігі (h)</label><output id="height-out" for="height">6 см</output><input id="height" type="range" min="4" max="24" value="6"></div>
+<div class="control"><label for="allowance">Материал қоры</label><output id="allowance-out" for="allowance">0%</output><input id="allowance" type="range" min="0" max="25" value="0"></div>
+<div class="stats" aria-live="polite">
+<div><small>Бүйір бет ауданы</small><output id="side-area">240 см²</output></div>
+<div><small>Толық бет ауданы</small><output id="area">432 см²</output></div>
+<div><small>Көлемі</small><output id="volume">576 см³</output></div>
+<div><small>Қорымен бірге картон</small><output id="material">432 см²</output></div>
+</div>
+<p class="formula" id="calculation"></p>
+<p class="formula" id="material-formula"></p>
+</div>
+</div>
+<article class="panel lab-note"><h2>Екі қорапты салыстыр</h2><p>Бірінші үлгіні бекітіп, өлшемдерді өзгерт. Қай үлгіге картон аз кететінін және қайсысы сыйымды екенін көр.</p>
+<div class="comparison-actions"><button class="btn" type="button" id="pin-model">Үлгіні бекіту</button><button class="btn alt" id="clear-model" type="button" hidden>Бекітуді алып тастау</button></div>
+<p class="compare-result" id="compare-result" role="status" hidden></p></article>
+<div class="card lab-note"><h3>Жайма қалай есептеледі?</h3><p>Жаймадағы үш жұп тең тіктөртбұрышты тап. Олардың аудандарын қоссаң, картонның теориялық шығыны шығады. Ішкі көлемді табу үшін үш өлшемді көбейт. Бүйір бетке төрт қабырға кіреді. Картон қоры толық бет ауданына пайызбен қосылады. Қалыңдық пен қалташалардың нақты пішіні модельде көрсетілмейді.</p></div>
+</section>
+<section class="wrap section" id="games" data-page hidden>
+<div class="page-intro"><span class="eyebrow">Ойындар</span><h1>Қаптама құрастыр</h1><p class="sub">Қораптың жақтарын өлшеміне қарай орналастыр, содан кейін қысқа сұрақтармен біліміңді тексер.</p></div>
+<div class="stack">
+<article class="panel"><div class="panel-head"><div><span class="eyebrow">1-ойын</span><h2>Қорап құрастырушы</h2></div><span class="pill" id="game-progress"></span></div>
+<div class="brief"><strong>Шеберхана тапсырмасы</strong><p id="round-description"></p></div>
+<p>Карточканы тиісті орынға сүйре немесе алдымен карточканы, содан кейін орынды бас. Карточканы басқа орынға қайта қоя аласың.</p>
+<div class="switch palette" id="face-options" aria-label="Жақтардың өлшемдері"></div>
+<div class="slots" id="slots" aria-label="Қораптың жақтары"></div>
+<div class="actions"><button type="button" class="btn" id="check-placement">Орналасуын тексеру</button><button type="button" class="btn alt" id="reset-placement">Тазарту</button><button type="button" class="btn alt" id="next-round" hidden>Келесі кезең →</button></div>
+<p class="stage-status" id="placement-feedback" role="status"></p></article>
+<article class="panel"><div class="panel-head"><div><span class="eyebrow">2-ойын</span><h2>Жылдам сұрақтар</h2></div><span class="pill" id="quiz-progress"></span></div>
+<p id="quiz-prompt"></p><div class="switch palette" id="quiz-options" aria-label="Жауап нұсқалары"></div><p class="stage-status" id="quiz-feedback" role="status"></p>
+<button type="button" class="btn" id="quiz-next" hidden>Келесі сұрақ →</button></article>
+</div></section>
+<section class="wrap section" id="tasks" data-page hidden>
+<div class="page-intro"><span class="eyebrow">Практикалық есептер</span><h1>Оқушы тапсырмасы — өмірлік есеп</h1><p class="sub">Мектеп жәрмеңкесіне қаптама дайында. Деңгейді таңда, есептеулерді орында және жауабыңды тексер.</p></div>
+<div class="levels" id="levels" aria-label="Тапсырма деңгейлері">
+<button type="button" aria-pressed="true"><span class="level-letter">A</span><strong>Негізгі</strong><small>Аудан мен көлем</small></button>
+<button type="button" aria-pressed="false"><span class="level-letter">B</span><strong>Қолдану</strong><small>Қор мен шығын</small></button>
+<button type="button" aria-pressed="false"><span class="level-letter">C</span><strong>Зерттеу</strong><small>Таңдау мен дәлел</small></button>
+</div>
+<div class="task-board">
+<aside class="panel"><div class="progress-row"><span>Деңгей нәтижесі</span><span id="level-count"></span></div><progress id="level-progress" aria-label="Деңгей нәтижесі"></progress><div id="case-list" class="task-list" aria-label="Есептер тізімі"></div></aside>
+<article class="panel"><div class="case-top"><h2 id="case-title"></h2><span class="pill" id="case-progress"></span></div>
+<p id="case-description" style="margin-top:8px"></p><div id="case-questions"></div>
+<div class="brief" style="margin:16px 0 0"><strong>Шешіміңді түсіндір</strong><p id="case-reflection"></p></div>
+<details id="solution" hidden><summary>Шешімді қадам бойынша ашу</summary><ol></ol></details>
+<div class="case-row"><button class="btn alt" id="previous-case" type="button">← Алдыңғы есеп</button><button class="btn" id="next-case" type="button">Келесі есеп →</button><a class="btn" id="assessment-link" href="#assessment" hidden>Бағалауға өту →</a></div></article>
+</div>
+</section>
+<section class="wrap section" id="assessment" data-page hidden>
+<div class="page-intro"><span class="eyebrow">Кері байланыс</span><h1>Бағалау критерийлері</h1><p class="sub">Топтық жобаны қорғауға арналған 10 балдық рубрика. Орындалған әр дескриптор — 1 балл.</p></div>
+<div class="stack">
+<article class="panel"><div class="progress-row"><span>Есептердегі ілгерілеу</span><span id="assessment-count"></span></div><progress id="assessment-progress" aria-label="Дұрыс шығарылған есептер"></progress></article>
+<article class="panel"><div class="panel-head score-head"><h2>Қорғау рубрикасы</h2><output class="score-total" id="self-progress" aria-live="polite">0 / 10 <small>балл</small></output></div>
+<progress id="rubric-progress" value="0" max="10" aria-label="Қорғау балы"></progress>
+<table class="rubric"><caption>Жұмыстан дәлелі көрінген тармақтарды белгіле. Әр бөлімнің балы және жиынтық балл бірден есептеледі.</caption><thead><tr><th scope="col">Критерий</th><th scope="col">Дескриптор</th><th scope="col">Балл</th></tr></thead><tbody>
+<tr><th scope="row">Қораптың жазбасы</th><td class="checklist"><label><input type="checkbox"> Бүктеуге болатын алты жақты дұрыс орналастырды.</label><label><input type="checkbox"> Жақтардың өлшемдерін және бүктеу сызықтарын белгіледі.</label></td><td><span class="rubric-count">0 / 2</span></td></tr>
+<tr><th scope="row">Өлшем бірліктері</th><td class="checklist"><label><input type="checkbox"> Өлшемдерді бір ұзындық бірлігіне келтірді.</label><label><input type="checkbox"> Ауданды см²-мен, көлемді см³-пен көрсетті.</label></td><td><span class="rubric-count">0 / 2</span></td></tr>
+<tr><th scope="row">Бет ауданы</th><td class="checklist"><label><input type="checkbox"> Үш жұп қарама-қарсы жақтың ауданын анықтады.</label><label><input type="checkbox"> Толық бет ауданын формуламен дұрыс есептеді.</label><label><input type="checkbox"> Картон шығынын есеп шартына сай анықтады.</label></td><td><span class="rubric-count">0 / 3</span></td></tr>
+<tr><th scope="row">Көлем</th><td class="checklist"><label><input type="checkbox"> V = a · b · h формуласын өлшемдермен дұрыс қолданды.</label><label><input type="checkbox"> Көлемді дұрыс есептеп, қораптың сыйымдылығы ретінде түсіндірді.</label></td><td><span class="rubric-count">0 / 2</span></td></tr>
+<tr><th scope="row">Қорытынды</th><td class="checklist"><label><input type="checkbox"> Қаптама таңдауын есептеу нәтижесімен негіздеді.</label></td><td><span class="rubric-count">0 / 1</span></td></tr>
+</tbody></table><div class="actions"><button class="btn alt" type="button" id="reset-rubric">Белгілерді тазарту</button></div></article>
+<article class="card"><h3>Бейімдеу негіздемесі</h3><p>Қоғамдық-гуманитарлық бағыттағы оқушылар үшін жәрмеңке жағдайы формуланы күнделікті шешіммен байланыстырады. Көрнекі модель жақтарды тануға көмектеседі, ал жұптық талқылау есептеу нәтижесін сөзбен дәлелдеуге мүмкіндік береді.</p></article>
+</div></section>
+</main>
+<footer><div class="wrap"><span>13-ТОП • Қаптама дизайны</span><a href="#home">Басты бетке қайту ↑</a></div></footer>
+<script>
+const byId = id => document.getElementById(id)
+const controls = ['length', 'width', 'height'].map(byId)
+const net = byId('net')
+const folding = byId('folding')
+const allowance = byId('allowance')
+const labels = ['Сол жақ', 'Алдыңғы', 'Оң жақ', 'Артқы', 'Үсті', 'Түбі']
+const area = (a, b, c) => 2 * (a*b + a*c + b*c)
+const volume = (a, b, c) => a*b*c
+let angle = -34
+let pinnedModel = null
+
+const svgNamespace = 'http://www.w3.org/2000/svg'
+const facePairs = [0,1,0,1,2,2]
+
+function svgShape(tag, attributes) {
+  const element = document.createElementNS(svgNamespace, tag)
+  Object.entries(attributes).forEach(([name,value]) => element.setAttribute(name,value))
+  return element
+}
+
+function renderNet(a, b, h) {
+  const width = net.clientWidth
+  const height = net.clientHeight
+  if (!width || !height) return
+
+  const fraction = Number(folding.value) / 100
+  const hinge = fraction * Math.PI / 2
+  const reach = b * Math.cos(hinge)
+  const rise = b * Math.sin(hinge)
+  const backX = a + reach + a * Math.cos(2*hinge)
+  const backZ = rise + a * Math.sin(2*hinge)
+
+  // The front stays in the xy plane. Its four neighbours hinge inwards;
+  // the back face also hinges around the outer edge of the right face.
+  const faces = [
+    [[-reach,0,rise],[0,0,0],[0,h,0],[-reach,h,rise]],
+    [[0,0,0],[a,0,0],[a,h,0],[0,h,0]],
+    [[a,0,0],[a+reach,0,rise],[a+reach,h,rise],[a,h,0]],
+    [[a+reach,0,rise],[backX,0,backZ],[backX,h,backZ],[a+reach,h,rise]],
+    [[0,-reach,rise],[a,-reach,rise],[a,0,0],[0,0,0]],
+    [[0,h,0],[a,h,0],[a,h+reach,rise],[0,h+reach,rise]]
+  ]
+  const sizes = [[b,h],[a,h],[b,h],[a,h],[a,b],[a,b]]
+  const yaw = fraction * angle * Math.PI/180
+  const pitch = fraction * -24 * Math.PI/180
+  const cosY = Math.cos(yaw)
+  const sinY = Math.sin(yaw)
+  const cosX = Math.cos(pitch)
+  const sinX = Math.sin(pitch)
+  function project([x,y,z]) {
+    const depth = z*cosY - x*sinY
+    return [x*cosY + z*sinY, y*cosX - depth*sinX, y*sinX + depth*cosX]
+  }
+  const projected = faces.map(points => points.map(project))
+  const xs = projected.flat().map(([x]) => x)
+  const ys = projected.flat().map(([,y]) => y)
+  const minX = Math.min(...xs)
+  const minY = Math.min(...ys)
+  const spanX = Math.max(...xs)-minX
+  const spanY = Math.max(...ys)-minY
+  const scale = Math.min((width-28)/spanX, (height-28)/spanY, (Math.min(width,height)*.76)/Math.max(a,b,h))
+  const left = (width-spanX*scale)/2
+  const top = (height-spanY*scale)/2
+  const toScreen = ([x,y]) => [left+(x-minX)*scale, top+(y-minY)*scale]
+  const average = values => values.reduce((sum,value) => sum+value,0)/values.length
+
+  const layers = projected.map((points,index) => ({
+    index,
+    depth:average(points.map(point => point[2])),
+    points:points.map(toScreen)
+  })).sort((first,second) => first.depth-second.depth)
+
+  const elements = []
+  for (const {index,points} of layers) {
+    elements.push(svgShape('polygon', {
+      points:points.map(point => point.join(',')).join(' '),
+      class:'model-face face-pair-'+facePairs[index],
+      'data-face':index
+    }))
+    if (fraction === 0) {
+      const [w,l] = sizes[index]
+      if (w*scale >= 28 && l*scale >= 21) {
+        const label = svgShape('text', {
+          x:average(points.map(point => point[0])), y:average(points.map(point => point[1])),
+          class:'model-label'
+        })
+        label.textContent = w+' × '+l
+        elements.push(label)
+      }
+    }
+  }
+  if (fraction === 0) {
+    const folds = [[[0,0,0],[0,h,0]], [[a,0,0],[a,h,0]], [[a+b,0,0],[a+b,h,0]], [[0,0,0],[a,0,0]], [[0,h,0],[a,h,0]]]
+    for (const [start,end] of folds) {
+      const [x1,y1] = toScreen(project(start))
+      const [x2,y2] = toScreen(project(end))
+      elements.push(svgShape('line',{x1,y1,x2,y2,class:'flat-hinge-mask'}), svgShape('line',{x1,y1,x2,y2,class:'model-fold'}))
+    }
+  }
+
+  net.setAttribute('viewBox', `0 0 ${width} ${height}`)
+  net.setAttribute('aria-label', `Бүктелуі ${folding.value}%. Өлшемдері ${a} × ${b} × ${h} см. `+
+    sizes.map(([w,l],index) => labels[index]+' '+w+' × '+l+' см').join(', '))
+  net.replaceChildren(...elements)
+}
+
+function updateFolding() {
+  const percentage = Number(folding.value)
+  byId('folding-out').textContent = percentage+'%'
+  byId('net-button').setAttribute('aria-pressed', String(percentage === 0))
+  byId('box-button').setAttribute('aria-pressed', String(percentage === 100))
+  byId('rotate').disabled = percentage === 0
+  byId('legend').textContent = percentage === 0
+    ? 'Тұтас сызық — қию жиегі, үзік сызық — бүктеу орны. Жақтардың өлшемдері сантиметрмен берілген.'
+    : 'Жақтар бес бүктеу сызығы бойымен қозғалады. Қорапты басқа қырынан көру үшін бұр.'
+  renderNet(...controls.map(control => Number(control.value)))
+}
+
+const formatNumber = new Intl.NumberFormat('kk-KZ', {maximumFractionDigits:2, useGrouping:false})
+function updateModel() {
+  const [a,b,h] = controls.map(control => Number(control.value))
+  controls.forEach(control => { byId(control.id+'-out').textContent = control.value+' см' })
+  const reserve = Number(allowance.value)
+  const totalArea = area(a,b,h)
+  byId('side-area').textContent = 2*(a+b)*h+' см²'
+  byId('area').textContent = totalArea+' см²'
+  byId('volume').textContent = volume(a,b,h)+' см³'
+  byId('allowance-out').textContent = reserve+'%'
+  byId('material').textContent = formatNumber.format(totalArea*(1+reserve/100)).replace('.',',')+' см²'
+  byId('calculation').textContent = `Sбүйір = 2(${a} + ${b}) × ${h} · S = 2(${a} × ${b} + ${b} × ${h} + ${a} × ${h}) · V = ${a} × ${b} × ${h}`
+  byId('material-formula').textContent = `Картон = ${totalArea} × (1 + ${reserve}/100)`
+  updateFolding()
+  updateComparison(a,b,h)
+}
+
+function updateComparison(a,b,c) {
+  const result = byId('compare-result')
+  result.hidden = pinnedModel === null
+  byId('clear-model').hidden = result.hidden
+  if (pinnedModel === null) return
+  const [pa,pb,pc] = pinnedModel
+  const sizeChange = (difference, unit) => difference === 0 ? 'бірдей' : `${Math.abs(difference)} ${unit} ${difference > 0 ? 'артық' : 'кем'}`
+  result.textContent = `Бекітілген үлгі: ${pa} × ${pb} × ${pc} см. Қазіргі үлгінің бет ауданы ${sizeChange(area(a,b,c)-area(pa,pb,pc),'см²')}, көлемі ${sizeChange(volume(a,b,c)-volume(pa,pb,pc),'см³')}.`
+}
+
+byId('pin-model').addEventListener('click', () => {
+  pinnedModel = controls.map(control => Number(control.value))
+  updateModel()
+})
+byId('clear-model').addEventListener('click', () => {
+  pinnedModel = null
+  updateModel()
+  byId('pin-model').focus()
+})
+byId('pair-colors').addEventListener('click', event => {
+  const showColors = net.parentElement.classList.toggle('palette-pairs')
+  event.currentTarget.setAttribute('aria-pressed', String(showColors))
+})
+
+controls.forEach(control => control.addEventListener('input', updateModel))
+allowance.addEventListener('input', updateModel)
+folding.addEventListener('input', updateFolding)
+byId('net-button').addEventListener('click', () => {
+  folding.value = 0
+  updateFolding()
+})
+byId('box-button').addEventListener('click', () => {
+  folding.value = 100
+  updateFolding()
+})
+byId('rotate').addEventListener('click', () => {
+  angle = (angle+90)%360
+  updateFolding()
+})
+window.addEventListener('resize', updateFolding)
+
+const pages = Array.from(document.querySelectorAll('[data-page]'))
+const links = Array.from(document.querySelectorAll('nav a'))
+
+function showPage(moveFocus = false) {
+  const lessonOverview = location.hash === '#lesson'
+  const page = pages.find(item => '#'+item.id === location.hash) ?? pages[0]
+  pages.forEach(item => { item.hidden = item !== page })
+  links.forEach(link => {
+    if (link.hash === '#'+page.id) link.setAttribute('aria-current', 'page')
+    else link.removeAttribute('aria-current')
+  })
+  const heading = page.querySelector('h1')
+  document.title = page.id === 'home' ? '13-ТОП • Қаптама дизайны' : heading.textContent+' · Қаптама дизайны'
+  if (page.id === 'studio') updateModel()
+  if (lessonOverview) {
+    byId('lesson-title').focus({preventScroll:true})
+    byId('lesson').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})
+  } else if (moveFocus) {
+    window.scrollTo(0, 0)
+    heading.tabIndex = -1
+    heading.focus({preventScroll:true})
+  }
+}
+window.addEventListener('hashchange', () => showPage(true))
+showPage()
+
+const presets = [[12,8,6], [8,6,19], [10,10,10]]
+const presetButtons = Array.from(byId('presets').querySelectorAll('button'))
+function selectButton(buttons, selected) {
+  buttons.forEach(button => button.setAttribute('aria-pressed', String(button === selected)))
+}
+presetButtons.forEach((button,index) => button.addEventListener('click', () => {
+  controls.forEach((control, dimension) => { control.value = presets[index][dimension] })
+  selectButton(presetButtons, button)
+  updateModel()
+}))
+controls.forEach(control => control.addEventListener('input', () => {
+  const matching = presets.findIndex(dimensions => dimensions.every((size,index) => size === Number(controls[index].value)))
+  selectButton(presetButtons, presetButtons[matching])
+}))
+
+const rounds = [
+  { name:'Сыйлық қорабы', dimensions:[12,8,6] },
+  { name:'Шай қорабы', dimensions:[10,7,16] },
+  { name:'Кәдесый қорабы', dimensions:[18,11,5] }
+]
+const slotNames = ['Үстіңгі жақ', 'Алдыңғы жақ', 'Бүйір жақ']
+const palette = byId('face-options')
+const slots = byId('slots')
+const placementFeedback = byId('placement-feedback')
+const nextRound = byId('next-round')
+const checkPlacement = byId('check-placement')
+const clearPlacement = byId('reset-placement')
+let roundIndex = 0
+let selectedPiece = null
+let placements = [null,null,null]
+
+function makeButton(text, action) {
+  const button = document.createElement('button')
+  button.type = 'button'
+  button.textContent = text
+  button.addEventListener('click', action)
+  return button
+}
+
+function refreshSlots() {
+  Array.from(slots.children).forEach((slot,index) => {
+    const piece = placements[index]
+    slot.lastElementChild.textContent = piece ?? 'Бос орын'
+    slot.classList.toggle('filled', piece !== null)
+  })
+}
+
+function renderRound() {
+  const {name, dimensions:[a,b,c]} = rounds[roundIndex]
+  const pairs = [`${a} × ${b} см`, `${a} × ${c} см`, `${b} × ${c} см`]
+  selectedPiece = null
+  placements = [null,null,null]
+  byId('game-progress').textContent = `Кезең ${roundIndex+1} / ${rounds.length}`
+  byId('round-description').textContent = `${name}. Ұзындығы ${a} см, ені ${b} см, биіктігі ${c} см. Үстіңгі, алдыңғы және бүйір жақтарын орналастыр.`
+  placementFeedback.textContent = ''
+  nextRound.hidden = true
+  checkPlacement.disabled = false
+  clearPlacement.disabled = false
+  palette.replaceChildren(...[pairs[1],pairs[2],pairs[0]].map(piece => {
+    const button = makeButton(piece, () => {
+      selectedPiece = piece
+      selectButton(Array.from(palette.children), button)
+      placementFeedback.textContent = `${piece} карточкасы таңдалды. Орынды бас.`
+    })
+    button.setAttribute('aria-pressed', 'false')
+    button.draggable = true
+    button.addEventListener('dragstart', event => {
+      if (button.disabled) {
+        event.preventDefault()
+        return
+      }
+      event.dataTransfer.setData('text/plain', piece)
+      event.dataTransfer.effectAllowed = 'move'
+    })
+    return button
+  }))
+  slots.replaceChildren(...slotNames.map((name,index) => {
+    function place(pieceToPlace) {
+      placements = placements.map((piece,position) => position === index ? pieceToPlace : piece === pieceToPlace ? null : piece)
+      refreshSlots()
+      placementFeedback.textContent = ''
+    }
+    const slot = makeButton('', () => {
+      if (selectedPiece === null) {
+        placementFeedback.textContent = 'Алдымен өлшемі жазылған карточканы таңда.'
+        return
+      }
+      place(selectedPiece)
+    })
+    slot.addEventListener('dragover', event => {
+      if (!slot.disabled) event.preventDefault()
+    })
+    slot.addEventListener('drop', event => {
+      event.preventDefault()
+      const piece = event.dataTransfer.getData('text/plain')
+      if (!slot.disabled && pairs.includes(piece)) place(piece)
+    })
+    const title = document.createElement('strong')
+    title.textContent = name
+    slot.className = 'slot'
+    slot.append(title, document.createElement('span'))
+    return slot
+  }))
+  refreshSlots()
+  checkPlacement.onclick = () => {
+    if (placements.includes(null)) {
+      placementFeedback.textContent = 'Үш орынды да толтыр.'
+      return
+    }
+    const mismatched = slotNames.filter((_,index) => placements[index] !== pairs[index])
+    if (mismatched.length) {
+      placementFeedback.textContent = 'Мына жақтардың өлшемдерін қайта қара: '+mismatched.join(', ').toLowerCase()+'.'
+      return
+    }
+    const lastRound = roundIndex === rounds.length-1
+    placementFeedback.textContent = lastRound ? 'Дұрыс! Үш кезеңді де аяқтадың.' : 'Дұрыс! Қарсы жақтардың өлшемдері де осындай болады.'
+    const roundButtons = [...palette.children, ...slots.children, checkPlacement, clearPlacement]
+    roundButtons.forEach(button => { button.disabled = true })
+    nextRound.textContent = lastRound ? 'Қайта бастау' : 'Келесі кезең →'
+    nextRound.hidden = false
+    nextRound.focus()
+  }
+}
+clearPlacement.addEventListener('click', () => {
+  renderRound()
+  palette.firstElementChild.focus()
+})
+nextRound.addEventListener('click', () => {
+  roundIndex = (roundIndex+1)%rounds.length
+  renderRound()
+  palette.firstElementChild.focus()
+})
+renderRound()
+
+const quiz = [
+  { prompt:'Тікбұрышты қораптың жаймасы неше тіктөртбұрыштан тұрады?', choices:['4', '6', '8'], correct:1, explanation:'Қораптың үш жұп қарама-қарсы жағы бар.' },
+  { prompt:'Қораптың толық бет ауданы қандай бірлікпен өлшенеді?', choices:['см³', 'см', 'см²'], correct:2, explanation:'Аудан квадрат бірлікпен өлшенеді.' },
+  { prompt:'Өлшемдері 10 × 8 × 5 см қораптың көлемі қанша?', choices:['400 см³', '80 см³', '230 см³'], correct:0, explanation:'Көлемді табу үшін үш өлшемді көбейт: 10 × 8 × 5 = 400 см³.' },
+  { prompt:'Текшенің қыры 2 есе ұзарады. Көлемі неше есе артады?', choices:['2 есе','4 есе','8 есе'], correct:2, explanation:'Үш өлшем де 2 есе ұлғаяды, сондықтан 2 × 2 × 2 = 8.' },
+  { prompt:'12 × 8 × 6 см қораптың үстіңгі жағына қай жақ тең?', choices:['Түбі','Алдыңғы жағы','Бүйір жағы'], correct:0, explanation:'Үсті мен түбі бірдей 12 × 8 см тіктөртбұрыштар.' },
+  { prompt:'Қорапқа жапсыру қалташаларын қосқанда не өзгереді?', choices:['Ішкі көлем','Картон шығыны','Қораптың биіктігі'], correct:1, explanation:'Қалташаларға қосымша картон жұмсалады.' }
+]
+let quizIndex = 0
+const quizNext = byId('quiz-next')
+const quizOptions = byId('quiz-options')
+function renderQuiz() {
+  const {prompt,choices,correct,explanation} = quiz[quizIndex]
+  byId('quiz-progress').textContent = `Сұрақ ${quizIndex+1} / ${quiz.length}`
+  byId('quiz-prompt').textContent = prompt
+  byId('quiz-feedback').textContent = ''
+  quizNext.hidden = true
+  quizOptions.replaceChildren(...choices.map((choice,index) => makeButton(choice, event => {
+    if (index !== correct) {
+      byId('quiz-feedback').textContent = 'Жауапты қайта қара. '+explanation
+      return
+    }
+    const lastQuestion = quizIndex === quiz.length-1
+    byId('quiz-feedback').textContent = 'Дұрыс! '+explanation+(lastQuestion ? ' Ойынды аяқтадың.' : '')
+    event.currentTarget.setAttribute('aria-pressed', 'true')
+    Array.from(quizOptions.children).forEach(button => { button.disabled = true })
+    quizNext.textContent = lastQuestion ? 'Қайта бастау' : 'Келесі сұрақ →'
+    quizNext.hidden = false
+    quizNext.focus()
+  })))
+}
+quizNext.addEventListener('click', () => {
+  quizIndex = (quizIndex+1)%quiz.length
+  renderQuiz()
+  quizOptions.firstElementChild.focus()
+})
+renderQuiz()
+
+const tasks = [
+  [
+    {
+      id:'gift-box', title:'Сыйлық қорабы',
+      description:'Сыйлық қорабының өлшемдері 12 × 8 × 6 см. Қолда 450 см² картон бар. Жапсыру қалташалары мен қию қалдықтарын есепке алма.',
+      questions:[
+        ['Қораптың толық бет ауданы қанша?', 'см²', 432, 'Үш түрлі жақтың ауданын қосып, нәтижені екі еселе.'],
+        ['Қораптың көлемі қанша?', 'см³', 576, 'V = 12 × 8 × 6.']
+      ],
+      reflection:'Қораптың жазбасын сыз. Картон ауданы жеткілікті ме? Жауабыңды есептеуге сүйеніп түсіндір.',
+      solution:[
+        'Жазбадағы үш жұп: 12 × 8 см, 12 × 6 см және 8 × 6 см. Бір жақтың аудандары сәйкесінше 96, 72 және 48 см².',
+        'Әр өлшемдегі жақ екеу, сондықтан толық бет ауданы S = 2(96 + 72 + 48) = 432 см².',
+        'Қораптың көлемі V = 12 × 8 × 6 = 576 см³.',
+        'Картон ауданы 450 − 432 = 18 см²-ге артық. Ауданы бойынша картон жеткілікті. Пішерде жазбаның параққа сыйатынын бөлек тексер.'
+      ]
+    },
+    {
+      id:'tea-box', title:'Шай қорабы',
+      description:'Шай қорабының ұзындығы 10 см, ені 6 см, биіктігі 15 см.',
+      questions:[
+        ['Қораптың түбінің ауданы қанша?', 'см²', 60, 'Түбінің қабырғалары — ұзындық пен ен.'],
+        ['Қораптың көлемі қанша?', 'см³', 900, 'Түптің ауданын биіктікке көбейт.']
+      ],
+      reflection:'Қораптың жаймасынан түбіне тең жақты көрсет.'
+    },
+    {
+      id:'cube-box', title:'Текше қаптама',
+      description:'Кәдесыйға барлық қыры 7 см болатын жабық текше қорап жасалады.',
+      questions:[
+        ['Бір жағының ауданы қанша?', 'см²', 49, 'Бір жағы — қабырғасы 7 см шаршы.'],
+        ['Алты жағына барлығы қанша картон қажет?', 'см²', 294, 'Бір шаршының ауданын 6-ға көбейт.']
+      ],
+      reflection:'Текшенің жаймасын сыз. Алты шаршының бәрі бүктелгенде бөлек жаққа айналатынын тексер.'
+    },
+    {
+      id:'soap-box', title:'Сабын қаптамасы',
+      description:'Сабын қорабының өлшемдері 9 × 5 × 4 см. Алдыңғы беттің өлшемдері — ұзындық пен биіктік.',
+      questions:[
+        ['Алдыңғы бетінің ауданы қанша?', 'см²', 36, '9 см ұзындықты 4 см биіктікке көбейт.'],
+        ['Алдыңғы және артқы беттердің жалпы ауданы қанша?', 'см²', 72, 'Қарама-қарсы екі беттің ауданы тең.']
+      ],
+      reflection:'Алдыңғы және артқы бетті жаймада бір түспен белгіле.'
+    }
+  ],
+  [
+    {
+      id:'souvenir-batch', title:'Төрт кәдесый',
+      description:'Өлшемдері 14 × 9 × 5 см болатын төрт бірдей жабық қорап дайындау керек. Қолда 2000 см² картон бар. Қалташалар мен қию қалдықтарын есепке алма.',
+      questions:[
+        ['Төрт қорапқа жалпы қанша картон керек?', 'см²', 1928, 'Бір қораптың толық бет ауданын есептеп, оны төртке көбейт.'],
+        ['Қанша картон артық қалады?', 'см²', 72, '2000 см²-ден барлық қорапқа кеткен ауданды азайт.']
+      ],
+      reflection:'Картонның ауданы жеткілікті болса да, пішу алдында оның ұзындығы мен енін неге тексеру керек?'
+    },
+    {
+      id:'open-tray', title:'Қақпақсыз науа',
+      description:'Науаның ұзындығы 16 см, ені 10 см, биіктігі 4 см. Қаптама бір түптен және төрт бүйір жақтан тұрады.',
+      questions:[
+        ['Түбінің ауданы қанша?', 'см²', 160, 'Түбінің ұзындығын еніне көбейт.'],
+        ['Төрт бүйір жақтың жалпы ауданы қанша?', 'см²', 208, 'Екі 16 × 4 см және екі 10 × 4 см тіктөртбұрыш бар.'],
+        ['Науаға барлығы қанша картон қажет?', 'см²', 368, 'Түп пен бүйір жақтардың аудандарын қос.']
+      ],
+      reflection:'Жабық қораптың жаймасымен салыстыр. Қай жақ алынып тасталды?'
+    },
+    {
+      id:'material-price', title:'Картон бағасы',
+      description:'Өлшемдері 10 × 8 × 5 см жабық қораптың толық бетіне жапсыру үшін 30 см² картон қосылады. Картонның әр 100 см² бөлігі 25 ₸ тұрады. Баға ауданға тура пропорционал.',
+      questions:[
+        ['Қораптың толық бет ауданы қанша?', 'см²', 340, 'S = 2(10 × 8 + 10 × 5 + 8 × 5).'],
+        ['Қалташалармен бірге қанша картон қажет?', 'см²', 370, 'Толық бет ауданына 30 см² қос.'],
+        ['Бір қорапқа кететін картон қанша тұрады?', '₸', 92.5, 'Жалпы ауданды 100-ге бөліп, 25-ке көбейт.']
+      ],
+      reflection:'Қалташаларды ескермесең, есептелген баға қалай өзгереді?'
+    },
+    {
+      id:'percent-reserve', title:'Картон қоры',
+      description:'Бір жабық қораптың өлшемдері 10 × 6 × 5 см. Қию қалдығы үшін толық бет ауданына оның 10%-ын қос.',
+      questions:[
+        ['Қосымша қордың ауданы қанша?', 'см²', 28, 'Алдымен толық бет ауданын тап, содан соң оны 10-ға бөл.'],
+        ['Қорымен бірге үш қорапқа қанша картон қажет?', 'см²', 924, 'Бір қораптың бет ауданы мен қорын қосып, үшке көбейт.']
+      ],
+      reflection:'Қордың мақсатын жәрмеңке ұйымдастырушысына түсіндір.'
+    }
+  ],
+  [
+    {
+      id:'compare-designs', title:'Екі үлгінің бірін таңда',
+      description:'Сыйымдылығы кемінде 600 см³ қорап керек. А үлгісінің өлшемдері 12 × 8 × 6 см, ал Б үлгісінікі 10 × 8 × 8 см. Екі қорап та жабық.',
+      questions:[
+        ['А үлгісінің көлемі қанша?', 'см³', 576, 'А үлгісінің үш өлшемін көбейт.'],
+        ['Б үлгісінің көлемі қанша?', 'см³', 640, 'Б үлгісінің үш өлшемін көбейт.'],
+        ['Үлгілердің толық бет аудандарының айырмасы қанша?', 'см²', 16, 'Екі ауданды есептеп, үлкенінен кішісін азайт.']
+      ],
+      reflection:'Сыйымдылық талабын орындайтын үлгіні ата. Бұл таңдау картон шығынына қалай әсер етеді?'
+    },
+    {
+      id:'missing-height', title:'Белгісіз биіктік',
+      description:'Қораптың түбі 15 × 10 см, ал көлемі 1200 см³ болуы керек. Қақпағы бар қорапқа 720 см² картон бөлінген. Қалташаларды есепке алма.',
+      questions:[
+        ['Қораптың биіктігі қанша?', 'см', 8, 'Көлемді түптің ауданына бөл.'],
+        ['Қораптың толық бет ауданы қанша?', 'см²', 700, 'Табылған биіктікті толық бет ауданының формуласына қой.'],
+        ['Картонның қанша ауданы артық қалады?', 'см²', 20, '720 см²-ден толық бет ауданын азайт.']
+      ],
+      reflection:'Картонның ауданы жеткілікті екенін көрсет. Пішу алдында қандай қосымша өлшемдерді тексерер едің?'
+    },
+    {
+      id:'scale-up', title:'Үлгіні үлкейту',
+      description:'Сынақ қорабының өлшемдері 8 × 6 × 4 см. Көрме үшін оның барлық өлшемін 1,5 есе үлкейтеді.',
+      questions:[
+        ['Жаңа қораптың көлемі қанша?', 'см³', 648, 'Жаңа өлшемдер 12 × 9 × 6 см болады.'],
+        ['Жаңа қораптың толық бет ауданы қанша?', 'см²', 468, 'Үлкейтілген үш өлшемді аудан формуласына қой.'],
+        ['Толық бет ауданы неше есе артты?', 'есе', 2.25, 'Жаңа ауданды бастапқы ауданға бөл немесе 1,5-ті квадратта.']
+      ],
+      reflection:'Неліктен қораптың бет ауданы 1,5 есе ғана артпайды?'
+    },
+    {
+      id:'equal-volume', title:'Бірдей көлем, әртүрлі шығын',
+      description:'А қорабының өлшемдері 18 × 8 × 4 см, Б қорабыныкі 12 × 8 × 6 см. Екі қорап та жабық. Қалташалар мен қию қалдықтарын есепке алма.',
+      questions:[
+        ['Екі қорапқа ортақ көлем қанша?', 'см³', 576, 'Әр үлгідегі үш өлшемнің көбейтіндісін салыстыр.'],
+        ['Картонды көбірек қажет ететін үлгінің толық бет ауданы қанша?', 'см²', 496, 'Екі толық бет ауданын есептеп, үлкенін ал.'],
+        ['Үнемді үлгіні таңдағанда 10 қораптан қанша картон үнемделеді?', 'см²', 640, 'Екі қорап ауданының айырмасын 10-ға көбейт.']
+      ],
+      reflection:'Көлемдері тең болғанда неге картон мөлшері әртүрлі? Ұсынысыңды есеппен негізде.'
+    }
+  ]
+]
+const allTasks = tasks.flat()
+const progressKey = 'kaptama-correct-answers-v1'
+const correctAnswers = new Set()
+try {
+  const savedAnswers = JSON.parse(localStorage.getItem(progressKey) ?? '[]')
+  if (Array.isArray(savedAnswers)) {
+    allTasks.forEach(task => task.questions.forEach((_, index) => {
+      const key = task.id+':'+index
+      if (savedAnswers.includes(key)) correctAnswers.add(key)
+    }))
+  }
+} catch {
+  // The exercise remains available when browser storage is disabled.
+}
+
+const taskButtons = Array.from(byId('levels').querySelectorAll('button'))
+const caseList = byId('case-list')
+const nextCase = byId('next-case')
+const previousCase = byId('previous-case')
+const taskInputs = new Map()
+const activeCases = tasks.map(() => 0)
+let currentLevel = 0
+
+function countAnswers(items) {
+  return items.reduce((count,task) => {
+    const solved = task.questions.filter((_, index) => correctAnswers.has(task.id+':'+index)).length
+    return {solved:count.solved+solved, total:count.total+task.questions.length}
+  }, {solved:0,total:0})
+}
+
+function updateProgress() {
+  const levelTasks = tasks[currentLevel]
+  const total = countAnswers(allTasks)
+  const level = countAnswers(levelTasks)
+  const current = countAnswers([levelTasks[activeCases[currentLevel]]])
+  for (const [prefix,count] of [['home',total],['assessment',total],['level',level]]) {
+    const progress = byId(prefix+'-progress')
+    progress.max = count.total
+    progress.value = count.solved
+    byId(prefix+'-count').textContent = `${count.solved} / ${count.total}`
+  }
+  byId('case-progress').textContent = `${current.solved} / ${current.total} дұрыс`
+  Array.from(caseList.children).forEach((button, index) => {
+    const count = countAnswers([levelTasks[index]])
+    button.lastElementChild.textContent = `${count.solved} / ${count.total}`
+  })
+}
+
+function makeQuestion(question, task, index) {
+  const [prompt,unit,expected,hint] = question
+  const key = task.id+':'+index
+  const form = document.createElement('form')
+  form.className = 'question'
+  form.innerHTML = '<label></label><div class="answer-row"><input inputmode="decimal" placeholder="Жауабың"><span aria-hidden="true"></span><button class="btn" type="submit">Жауапты тексеру</button></div><details><summary>Көмек (формула)</summary><p></p></details><p class="feedback" role="status" hidden></p>'
+  const input = form.querySelector('input')
+  input.id = 'answer-'+index
+  input.value = taskInputs.get(key) ?? ''
+  const label = form.querySelector('label')
+  label.htmlFor = input.id
+  label.textContent = prompt+' ('+unit+')'
+  form.querySelector('.answer-row span').textContent = unit
+  form.querySelector('details p').textContent = hint
+  const feedback = form.querySelector('.feedback')
+  if (correctAnswers.has(key)) {
+    feedback.textContent = 'Бұл есепті дұрыс орындадың.'
+    feedback.classList.add('success')
+    feedback.hidden = false
+  }
+  input.addEventListener('input', () => {
+    taskInputs.set(key, input.value)
+    feedback.hidden = true
+  })
+  form.addEventListener('submit', event => {
+    event.preventDefault()
+    const value = input.value.trim().replace(',','.')
+    const valid = /^\d+(\.\d+)?$/.test(value) && Number.isFinite(Number(value))
+    const correct = valid && Number(value) === expected
+    feedback.textContent = correct ? 'Дұрыс! '+String(expected).replace('.',',')+' '+unit+'.' : valid ? 'Жауабыңды қайта тексер. Қажет болса, формуланы аш.' : 'Жауапты санмен енгіз. Мысалы, 120 немесе 120,5.'
+    feedback.classList.toggle('success', correct)
+    feedback.hidden = false
+    if (correct && !correctAnswers.has(key)) {
+      correctAnswers.add(key)
+      try {
+        localStorage.setItem(progressKey, JSON.stringify([...correctAnswers]))
+      } catch {
+        // Keep progress for the active page even if persistence is unavailable.
+      }
+      updateProgress()
+    }
+  })
+  return form
+}
+
+function renderTask(level, caseIndex, focusHeading = false) {
+  currentLevel = level
+  activeCases[level] = caseIndex
+  const levelTasks = tasks[level]
+  const task = levelTasks[caseIndex]
+  const title = byId('case-title')
+  selectButton(taskButtons, taskButtons[level])
+  caseList.replaceChildren(...levelTasks.map(({title: label}, index) => {
+    const button = makeButton(label, () => renderTask(level,index,true))
+    button.setAttribute('aria-pressed',String(index === caseIndex))
+    button.append(document.createElement('small'))
+    return button
+  }))
+  title.textContent = task.title
+  byId('case-description').textContent = task.description
+  byId('case-reflection').textContent = task.reflection
+  const solution = byId('solution')
+  solution.hidden = !task.solution
+  solution.open = false
+  solution.querySelector('ol').replaceChildren(...(task.solution ?? []).map(step => {
+    const item = document.createElement('li')
+    item.textContent = step
+    return item
+  }))
+  byId('case-questions').replaceChildren(...task.questions.map((question,index) => makeQuestion(question,task,index)))
+  previousCase.hidden = caseIndex === 0
+  const finalCase = caseIndex === levelTasks.length-1
+  nextCase.hidden = finalCase && level === tasks.length-1
+  nextCase.textContent = finalCase ? 'Келесі деңгей →' : 'Келесі есеп →'
+  byId('assessment-link').hidden = !nextCase.hidden
+  updateProgress()
+  if (focusHeading) {
+    title.focus({preventScroll:true})
+    title.scrollIntoView({block:'nearest'})
+  }
+}
+byId('case-title').tabIndex = -1
+taskButtons.forEach((button,index) => button.addEventListener('click', () => renderTask(index,activeCases[index])))
+previousCase.addEventListener('click', () => renderTask(currentLevel,activeCases[currentLevel]-1,true))
+nextCase.addEventListener('click', () => {
+  const index = activeCases[currentLevel]+1
+  if (index < tasks[currentLevel].length) renderTask(currentLevel,index,true)
+  else renderTask(currentLevel+1,0,true)
+})
+renderTask(0,0)
+
+const rubricRows = Array.from(document.querySelectorAll('.rubric tbody tr'))
+const rubricChecks = Array.from(document.querySelectorAll('.rubric input'))
+function updateRubric() {
+  rubricRows.forEach(row => {
+    const selected = row.querySelectorAll('input:checked').length
+    const available = row.querySelectorAll('input').length
+    row.querySelector('.rubric-count').textContent = selected+' / '+available
+  })
+  const score = rubricChecks.filter(check => check.checked).length
+  byId('self-progress').firstChild.textContent = score+' / 10 '
+  byId('rubric-progress').value = score
+}
+rubricChecks.forEach(check => check.addEventListener('change', updateRubric))
+byId('reset-rubric').addEventListener('click', () => {
+  rubricChecks.forEach(check => { check.checked = false })
+  updateRubric()
+  rubricChecks[0].focus()
+})
+updateRubric()
+</script>
+</body>
+</html>
